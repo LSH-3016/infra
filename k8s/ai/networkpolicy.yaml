@@ -6,27 +6,3 @@ metadata:
 spec:
   podSelector: {}
   policyTypes: [Ingress, Egress]
----
-# 모델 다운로드용 임시 허용 (받은 뒤 삭제)
-apiVersion: networking.k8s.io/v1
-kind: NetworkPolicy
-metadata:
-  name: temp-allow-model-pull
-  namespace: ai
-spec:
-  podSelector:
-    matchLabels: { app: ollama }
-  policyTypes: [Egress]
-  egress:
-    - to:
-        - namespaceSelector:
-            matchLabels: { kubernetes.io/metadata.name: kube-system }
-      ports:
-        - { port: 53, protocol: UDP }
-        - { port: 53, protocol: TCP }
-    - to:
-        - ipBlock:
-            cidr: 0.0.0.0/0
-            except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16]
-      ports:
-        - { port: 443, protocol: TCP }
