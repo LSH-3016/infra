@@ -26,7 +26,7 @@ spec:
             - name: PARANOIA
               value: "1"
             - name: MODSEC_AUDIT_LOG_PARTS
-              value: "ACFHZ"    
+              value: "AFHZ"    
 ---
 apiVersion: v1
 kind: Service
