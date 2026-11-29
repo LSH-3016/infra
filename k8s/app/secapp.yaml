@@ -13,7 +13,7 @@ spec:
     spec:
       containers:
         - name: secapp
-          image: ghcr.io/lsh-3016/secapp:b2018a8de82363f383505f83cf45f285c8af6bc9@sha256:315ae9eece30b86f02029cce5544ea12ea9953e4429b7db8f60d7fddac5b44ea
+          image: ghcr.io/lsh-3016/secapp:658ccb4a2710bd98e2401eb285b6fefc2f8d556f@sha256:a8765dd3f2215f7f30fb74f767778c55553bc148a9b9e42fe4ceebd48842f5dc
           ports: [{containerPort: 3000}]
           env:
             - name: POSTGRES_PASSWORD
