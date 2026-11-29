@@ -18,7 +18,7 @@ spec:
           env:
             - name: DB_USER
               value: secapp_user
-            - name: POSTGRES_PASSWORD
+            - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef: {name: app-db-secret, key: DB_PASSWORD}
             - name: JWT_SECRET
