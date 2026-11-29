@@ -13,12 +13,14 @@ spec:
     spec:
       containers:
         - name: secapp
-          image: ghcr.io/lsh-3016/secapp:dc7b5d8fbb0cb33cbde01ba01887a40efc3c2fb4@sha256:a0ef0df9b8de2c21b1419fbae2962bf20e8f823a3d598237962c19ed9dfe7129
+          image: ghcr.io/lsh-3016/secapp:a2df4ccbd4c11c0b8dad8af565ffc062cdd24712@sha256:60ee33a4a48e1d56437a4cf4b07d3eee5c3f0868287bff907519f9755d8cc31c
           ports: [{containerPort: 3000}]
           env:
+            - name: DB_USER
+              value: secapp_user
             - name: POSTGRES_PASSWORD
               valueFrom:
-                secretKeyRef: {name: postgres-secret, key: POSTGRES_PASSWORD}
+                secretKeyRef: {name: app-db-secret, key: DB_PASSWORD}
             - name: JWT_SECRET
               valueFrom:
                 secretKeyRef: {name: app-secret, key: JWT_SECRET}
